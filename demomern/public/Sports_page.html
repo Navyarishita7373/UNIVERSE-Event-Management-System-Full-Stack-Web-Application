@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Events</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ddd6f6 0%,#d8def4 46%,#cfe2ef 100%);
+}
+
+/* HEADER */
+
+.header{
+background:transparent;
+color:#2f3b66;
+text-align:center;
+padding:55px 20px 20px;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+display:inline-block;
+background:rgba(255,255,255,0.42);
+border:1px solid rgba(255,255,255,0.65);
+padding:10px 20px;
+border-radius:30px;
+color:#3d4a77;
+text-decoration:none;
+margin-bottom:25px;
+font-size:15px;
+}
+
+.back-btn:hover{
+background:rgba(255,255,255,0.55);
+}
+
+/* TITLE */
+
+.header h1{
+font-size:60px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:20px;
+color:#4d5a84;
+opacity:1;
+}
+
+/* EVENTS GRID */
+
+.events{
+width:90%;
+margin:25px auto 50px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.42);
+border:1px solid rgba(255,255,255,0.60);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+padding:30px;
+border-radius:18px;
+box-shadow:0 14px 30px rgba(88,108,147,0.20);
+}
+
+/* ICON */
+
+.icon{
+width:60px;
+height:60px;
+border-radius:14px;
+background:linear-gradient(135deg,#8f87df,#7ea8db);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:white;
+margin-bottom:20px;
+}
+
+/* TEXT */
+
+.card h2{
+margin-bottom:10px;
+font-size:22px;
+}
+
+.card p{
+color:#555;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn{
+display:block;
+text-align:center;
+padding:12px;
+border-radius:30px;
+background:linear-gradient(90deg,#8d82df,#7ca5d9);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+border:none;
+}
+
+.btn:hover{
+opacity:0.9;
+}
+
+/* LAST CARD CENTER */
+
+.last{
+grid-column:auto;
+width:100%;
+margin:0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+.events{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:900px){
+
+.events{
+grid-template-columns:1fr;
+}
+
+.last{
+grid-column:auto;
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="Home_page.html" class="back-btn">← Back to Categories</a>
+
+<h1>🏅 Sports Events</h1>
+
+<p>Browse events and register for the ones that excite you!</p>
+
+</div>
+
+
+<!-- EVENTS -->
+
+<div class="events">
+
+<!-- EVENT 1 -->
+
+<div class="card">
+
+<div class="icon">🏀</div>
+
+<h2>College Level</h2>
+
+<p>Intra-college tournaments across multiple sports disciplines</p>
+
+<button class="btn" onclick="goToRegister('College Level Sports')">
+Register Now
+</button>
+
+</div>
+
+
+<!-- EVENT 2 -->
+
+<div class="card">
+
+<div class="icon">🏆</div>
+
+<h2>Inter-College Level</h2>
+
+<p>Compete against other colleges in regional championships</p>
+
+<button class="btn" onclick="goToRegister('Inter College Sports')">
+Register Now
+</button>
+
+</div>
+
+
+<!-- EVENT 3 -->
+
+<div class="card last">
+
+<div class="icon">🥇</div>
+
+<h2>Regionals</h2>
+
+<p>Top athletes represent the college at regional sporting events</p>
+
+<button class="btn" onclick="goToRegister('Regional Sports')">
+Register Now
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* REGISTER BUTTON */
+
+function goToRegister(eventName){
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login first to register for events");
+
+window.location.href="Login_page.html";
+
+return;
+
+}
+
+localStorage.setItem("selectedEvent", eventName);
+
+window.location.href = "Registration_page.html";
+
+}
+
+
+/* BLOCK PAGE IF NOT LOGGED IN */
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login to access Sports Events");
+
+window.location.href="Login_page.html";
+
+}
+
+</script>
+
+</body>
+</html>

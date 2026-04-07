@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniVerse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#d8cff4 0%,#d4dcf6 45%,#c8daef 100%);
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:rgba(255,255,255,0.28);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.45);
+box-shadow:0 8px 24px rgba(0,0,0,0.10);
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+color:#6c4df6;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:20px;
+}
+
+nav ul li a{
+text-decoration:none;
+padding:8px 18px;
+border-radius:20px;
+font-weight:500;
+color:#444;
+}
+
+.home-btn{
+background:#eee6ff;
+color:#6c4df6;
+}
+
+.signup-btn{
+background:#6c4df6;
+color:white;
+}
+
+.logout-btn{
+background:#ff4b5c;
+color:white;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:60px;
+font-weight:700;
+}
+
+.hero span{
+color:#6c4df6;
+}
+
+.hero p{
+margin-top:20px;
+font-size:18px;
+color:#555;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+/* CATEGORY SECTION */
+
+.section-title{
+text-align:center;
+font-size:32px;
+margin:50px 0 30px;
+font-weight:700;
+}
+
+.categories{
+width:85%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+}
+
+.card{
+border-radius:25px;
+padding:40px;
+color:white;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card h2{
+margin-top:20px;
+font-size:26px;
+}
+
+.card p{
+margin:8px 0 20px;
+opacity:0.9;
+}
+
+.card button{
+border:none;
+padding:10px 25px;
+border-radius:20px;
+background:rgba(255,255,255,0.25);
+color:white;
+font-size:14px;
+cursor:pointer;
+}
+
+/* CARD COLORS */
+
+.cultural{
+background-image:linear-gradient(rgba(0,0,0,0.15),rgba(0,0,0,0.15)),url("./background-pics/CulturalEvent bg.jpg");
+background-size:cover, 100%;
+background-position:center, center 100%;
+background-repeat:no-repeat, no-repeat;
+}
+.sports{
+background-image:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url("./background-pics/sport bg.jpg");
+background-size:cover, 117%;
+background-position:center, center 49%;
+background-repeat:no-repeat, no-repeat;
+}
+.tech{
+background-image:linear-gradient(rgba(0,0,0,0.22),rgba(0,0,0,0.22)),url("./background-pics/technical bg.jpg");
+background-size:cover,99%;
+background-position:center, center 95%;
+background-repeat:no-repeat, no-repeat;
+}
+.camp{
+background-image:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url("./background-pics/volunteers bg.jpg");
+background-size:cover, 95%;
+background-position:center, center;
+background-repeat:no-repeat, no-repeat;
+}
+.sabl{
+background-image:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url("./background-pics/SABL bg.jpg");
+background-size:cover, cover;
+background-position:center, center;
+background-repeat:no-repeat, no-repeat;
+}
+.clubs{
+background-image:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),url("./background-pics/student club bg.jpg");
+background-size:cover, 108%;
+background-position:center, center 42%;
+background-repeat:no-repeat, no-repeat;
+}
+
+.icon{
+font-size:40px;
+}
+
+@media(max-width:900px){
+
+.categories{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">🎓 UniVerse</div>
+
+<ul id="navLinks">
+<li><a href="Login_page.html" id="loginLink">Login</a></li>
+<li><a href="signup.html" class="signup-btn" id="signupLink">Sign Up</a></li>
+<li><a class="logout-btn" id="logoutBtn" style="display:none;">Logout</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<h1>Uni<span>Verse</span></h1>
+
+<p>
+Discover, explore, and register for exciting college events — all in one place!
+</p>
+
+</section>
+
+<h2 class="section-title">Explore Categories</h2>
+
+<section class="categories">
+
+<div class="card cultural">
+<div class="icon">🎭</div>
+<h2>Cultural Events</h2>
+<p>3 events</p>
+<a href="Culturals_page.html"><button>Explore →</button></a>
+</div>
+
+<div class="card sports">
+<div class="icon">🏅</div>
+<h2>Sports Events</h2>
+<p>3 events</p>
+<a href="Sports_page.html"><button>Explore →</button></a>
+</div>
+
+<div class="card tech">
+<div class="icon">💻</div>
+<h2>Technical Fest</h2>
+<p>4 events</p>
+<a href="Technical_page.html"><button>Explore →</button></a>
+</div>
+
+<div class="card camp">
+<div class="icon">🩺</div>
+<h2>Camp & Volunteering</h2>
+<p>4 events</p>
+<a href="Camps_page.html"><button>Explore →</button></a>
+</div>
+
+<div class="card sabl">
+<div class="icon">📣</div>
+<h2>SABL Activities</h2>
+<p>4 events</p>
+<a href="Sabl_page.html"><button>Explore →</button></a>
+</div>
+
+<div class="card clubs">
+<div class="icon">🎨</div>
+<h2>Student Clubs</h2>
+<p>4 events</p>
+<a href="Club_page.html"><button>Explore →</button></a>
+</div>
+
+</section>
+
+<script>
+
+/* CHECK LOGIN SECURITY */
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login first");
+window.location.href="Login_page.html";
+
+}
+
+/* UPDATE NAVBAR */
+
+if(localStorage.getItem("loggedIn") === "true"){
+
+document.getElementById("loginLink").style.display="none";
+document.getElementById("signupLink").style.display="none";
+document.getElementById("logoutBtn").style.display="inline-block";
+
+}
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn").addEventListener("click",function(){
+
+localStorage.removeItem("loggedIn");
+localStorage.removeItem("userEmail");
+localStorage.removeItem("username");
+localStorage.removeItem("selectedEvent");
+
+alert("Logged out successfully");
+
+window.location.href="Login_page.html";
+
+});
+
+</script>
+
+</body>
+</html>

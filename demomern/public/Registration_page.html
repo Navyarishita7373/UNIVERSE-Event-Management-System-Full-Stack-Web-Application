@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Event Registration</title>
+
+<style>
+
+*{
+margin:0;
+padding:20;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background-image:linear-gradient(rgba(255,255,255,0.10),rgba(255,255,255,0.10)),url("./background-pics/Registration bg.jpg");
+background-size:cover, cover;
+background-position:center, center;
+background-repeat:no-repeat, no-repeat;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.container{
+background:rgba(255,255,255,0.22);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,0.45);
+padding:40px;
+border-radius:15px;
+width:100%;
+max-width:600px;
+box-shadow:0 10px 30px rgba(0,0,0,0.22);
+transform:translateX(350px);
+}
+
+.back{
+text-decoration:none;
+color:#555;
+font-weight:500;
+display:inline-block;
+margin-bottom:20px;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+margin-bottom:30px;
+}
+
+label{
+font-weight:600;
+margin-top:15px;
+display:block;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:8px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,0.55);
+background:rgba(255,255,255,0.34);
+color:#1f2937;
+font-size:15px;
+}
+
+input[readonly]{
+background:rgba(255,255,255,0.24);
+}
+
+input::placeholder{
+color:rgba(31,41,55,0.7);
+}
+
+button{
+margin-top:25px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#6a11cb,#2575fc);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="Home_page.html" class="back">← Back</a>
+
+<h1>📋 Event Registration</h1>
+
+<p class="subtitle">
+Fill in your details to register for the event
+</p>
+
+<form id="regForm">
+
+<label>Event Name</label>
+<input type="text" id="eventName" readonly>
+
+<label>Student Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" required>
+
+<label>Roll Number</label>
+<input type="text" id="rollNumber" placeholder="e.g. 21CS101" required>
+
+<label>College Email</label>
+<input type="email" id="email" readonly>
+
+<label>Department</label>
+<select id="department" required>
+<option value="">Select department</option>
+<option>CSE</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+<option>AIML</option>
+<option>DS</option>
+<option>IT</option>
+<option>BSC</option>
+</select>
+
+<label>Year</label>
+<select id="year" required>
+<option value="">Select year</option>
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
+</select>
+
+<button type="submit">Submit Registration</button>
+
+</form>
+
+</div>
+
+<script>
+
+/* CHECK LOGIN */
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login first");
+window.location.href="Login_page.html";
+
+}
+
+/* LOAD EVENT + EMAIL */
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const eventName = localStorage.getItem("selectedEvent");
+const email = localStorage.getItem("userEmail");
+
+if(eventName){
+document.getElementById("eventName").value = eventName;
+}
+
+if(email){
+document.getElementById("email").value = email;
+}
+
+});
+
+/* FORM SUBMIT */
+
+const form = document.getElementById("regForm");
+
+form.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let registration = {
+
+event: document.getElementById("eventName").value,
+name: document.getElementById("studentName").value,
+roll: document.getElementById("rollNumber").value,
+email: document.getElementById("email").value,
+department: document.getElementById("department").value,
+year: document.getElementById("year").value
+
+};
+
+try{
+
+const response = await fetch("http://localhost:5000/register",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify(registration)
+
+});
+
+const data = await response.json();
+
+if(data.success){
+
+alert("Registration Successful 🎉");
+
+localStorage.removeItem("selectedEvent");
+
+window.location.href="Home_page.html";
+
+}else{
+
+alert(data.message);
+
+}
+
+}catch(error){
+
+console.log(error);
+alert("Registration Failed");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

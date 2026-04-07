@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f3f3f7;
+}
+
+.signup-container{
+width:420px;
+background:#f7f7fb;
+padding:40px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.icon{
+width:70px;
+height:70px;
+background:linear-gradient(135deg,#7b3fe4,#6a5cff);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:white;
+margin:0 auto 20px;
+}
+
+.signup-container h2{
+font-size:28px;
+margin-bottom:5px;
+}
+
+.subtitle{
+color:#666;
+margin-bottom:30px;
+}
+
+.form-group{
+text-align:left;
+margin-bottom:18px;
+}
+
+label{
+font-size:15px;
+font-weight:500;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:6px;
+border-radius:12px;
+border:1px solid #ddd;
+background:#eeeef6;
+font-size:14px;
+}
+
+.signup-btn{
+width:100%;
+margin-top:10px;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#7b3fe4,#6a5cff);
+color:white;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+}
+
+.login-text{
+margin-top:20px;
+font-size:14px;
+color:#555;
+}
+
+.login-text a{
+color:#6a5cff;
+text-decoration:none;
+font-weight:500;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+<div class="icon">🎓</div>
+
+<h2>Create Account</h2>
+<p class="subtitle">Sign up to register for campus events</p>
+
+<form id="signupForm">
+
+<div class="form-group">
+<label>Username</label>
+<input type="text" id="username" placeholder="Enter username" required>
+</div>
+
+<div class="form-group">
+<label>College Mail ID</label>
+<input type="email" id="email" placeholder="yourname@college.edu" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Create a password" required>
+</div>
+
+<div class="form-group">
+<label>Re-enter Password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+</div>
+
+<button type="submit" class="signup-btn">Sign Up</button>
+
+</form>
+
+<p class="login-text">
+Already have an account?
+<a href="Login_page.html">Login</a>
+</p>
+
+</div>
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const username = document.getElementById("username").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value.trim();
+const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+/* CHECK EMPTY */
+
+if(!username || !email || !password || !confirmPassword){
+
+alert("Please fill all fields");
+return;
+
+}
+
+/* PASSWORD MATCH */
+
+if(password !== confirmPassword){
+
+alert("Passwords do not match");
+return;
+
+}
+
+try{
+
+const response = await fetch("http://localhost:5000/signup",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+username:username,
+email:email,
+password:password
+
+})
+
+});
+
+const data = await response.json();
+
+if(data.success){
+
+alert("Account created successfully");
+
+window.location.href="Login_page.html";
+
+}else{
+
+alert(data.message);
+
+}
+
+}catch(error){
+
+console.log(error);
+alert("Server error. Please check backend.");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Technical Fest</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ddd6f6 0%,#d8def4 46%,#cfe2ef 100%);
+}
+
+/* HEADER */
+
+.header{
+background:transparent;
+color:#2f3b66;
+text-align:center;
+padding:50px 20px 20px;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+display:inline-block;
+background:rgba(255,255,255,0.42);
+border:1px solid rgba(255,255,255,0.65);
+padding:10px 20px;
+border-radius:30px;
+color:#3d4a77;
+text-decoration:none;
+margin-bottom:25px;
+font-size:15px;
+}
+
+.back-btn:hover{
+background:rgba(255,255,255,0.55);
+}
+
+/* TITLE */
+
+.header h1{
+font-size:50px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:18px;
+color:#4d5a84;
+opacity:1;
+}
+
+/* GRID */
+
+.events{
+width:90%;
+margin:25px auto 50px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.42);
+border:1px solid rgba(255,255,255,0.60);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+padding:30px;
+border-radius:18px;
+box-shadow:0 14px 30px rgba(88,108,147,0.20);
+}
+
+/* ICON */
+
+.icon{
+width:60px;
+height:60px;
+border-radius:14px;
+background:linear-gradient(135deg,#8f87df,#7ea8db);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:white;
+margin-bottom:20px;
+}
+
+/* TEXT */
+
+.card h2{
+margin-bottom:10px;
+font-size:22px;
+}
+
+.card p{
+color:#555;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn{
+display:block;
+text-align:center;
+padding:12px;
+border-radius:30px;
+background:linear-gradient(90deg,#8d82df,#7ca5d9);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+border:none;
+}
+
+.btn:hover{
+opacity:0.9;
+}
+
+/* MOBILE */
+
+@media(max-width:1200px){
+
+.events{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:900px){
+
+.events{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<a href="Home_page.html" class="back-btn">← Back to Categories</a>
+
+<h1>💻 Technical Fest</h1>
+
+<p>Browse events and register for the ones that excite you!</p>
+
+</div>
+
+
+<div class="events">
+
+<div class="card">
+<div class="icon">👨‍💻</div>
+
+<h2>Hackathons</h2>
+
+<p>24-hour coding marathons to build innovative solutions</p>
+
+<button class="btn" onclick="goToRegister('Hackathons')">
+Register Now
+</button>
+
+</div>
+
+
+<div class="card">
+<div class="icon">🧠</div>
+
+<h2>Tech Quiz</h2>
+
+<p>Test your knowledge in technology and science</p>
+
+<button class="btn" onclick="goToRegister('Tech Quiz')">
+Register Now
+</button>
+
+</div>
+
+
+<div class="card">
+<div class="icon">📄</div>
+
+<h2>Paper Presentations</h2>
+
+<p>Present your research papers to expert panels</p>
+
+<button class="btn" onclick="goToRegister('Paper Presentations')">
+Register Now
+</button>
+
+</div>
+
+
+<div class="card">
+<div class="icon">💡</div>
+
+<h2>Ideathons</h2>
+
+<p>Pitch your startup ideas to industry mentors</p>
+
+<button class="btn" onclick="goToRegister('Ideathons')">
+Register Now
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* REGISTER BUTTON */
+
+function goToRegister(eventName){
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login first to register for events");
+
+window.location.href="Login_page.html";
+
+return;
+
+}
+
+localStorage.setItem("selectedEvent", eventName);
+
+window.location.href = "Registration_page.html";
+
+}
+
+
+/* BLOCK PAGE IF NOT LOGGED IN */
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+alert("Please login to access Technical Events");
+
+window.location.href="Login_page.html";
+
+}
+
+</script>
+
+</body>
+</html>

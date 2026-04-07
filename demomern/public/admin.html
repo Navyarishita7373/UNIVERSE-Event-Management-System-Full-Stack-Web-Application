@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ddd6f6 0%,#d8def4 46%,#cfe2ef 100%);
+padding:40px;
+}
+
+h1{
+text-align:center;
+}
+
+#total{
+text-align:center;
+font-weight:bold;
+margin:15px 0;
+}
+
+#search{
+width:300px;
+padding:10px;
+margin-bottom:20px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+#downloadBtn{
+background:green;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#667eea;
+color:white;
+}
+
+.deleteBtn{
+background:red;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Event Registrations</h1>
+
+<div id="total">Total Registrations: 0</div>
+
+<button id="downloadBtn" onclick="downloadExcel()">Download Excel</button>
+
+<br>
+
+<input type="text" id="search" placeholder="Search by name...">
+
+<table>
+
+<thead>
+<tr>
+<th>Event</th>
+<th>Name</th>
+<th>Roll</th>
+<th>Email</th>
+<th>Department</th>
+<th>Year</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+
+let registrations = [];
+
+function loadData(){
+
+fetch("http://localhost:5000/registrations")
+
+.then(res => res.json())
+
+.then(data => {
+
+registrations = data;
+
+document.getElementById("total").innerText =
+"Total Registrations: " + data.length;
+
+displayData(data);
+
+});
+
+}
+
+function displayData(data){
+
+let rows = "";
+
+data.forEach(reg => {
+
+rows += `
+<tr>
+<td>${reg.event}</td>
+<td>${reg.name}</td>
+<td>${reg.roll}</td>
+<td>${reg.email}</td>
+<td>${reg.department}</td>
+<td>${reg.year}</td>
+<td>
+<button class="deleteBtn" onclick="deleteReg('${reg._id}')">Delete</button>
+</td>
+</tr>
+`;
+
+});
+
+document.getElementById("tableBody").innerHTML = rows;
+
+}
+
+document.getElementById("search").addEventListener("keyup", function(){
+
+let searchValue = this.value.toLowerCase();
+
+let filtered = registrations.filter(reg =>
+reg.name.toLowerCase().includes(searchValue)
+);
+
+displayData(filtered);
+
+});
+
+function deleteReg(id){
+
+fetch("http://localhost:5000/delete/" + id,{
+method:"DELETE"
+})
+.then(res => res.json())
+.then(data =>{
+
+alert(data.message);
+loadData();
+
+});
+
+}
+
+function downloadExcel(){
+
+window.open("http://localhost:5000/download");
+
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
